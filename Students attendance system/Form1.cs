@@ -121,16 +121,16 @@ namespace Students_attendance_system
                 valid = false;
             }
 
-            if (!dtpDate.Checked)
+            if (dtpDate.Value.Date > DateTime.Today)
             {
-                errorProvider1.SetError(dtpDate, "Attendance date is required.");
+                errorProvider1.SetError(
+                    dtpDate,
+                    "Future dates are not allowed."
+                );
+
                 valid = false;
             }
-            else if (dtpDate.Value.Date > DateTime.Today)
-            {
-                errorProvider1.SetError(dtpDate, "Future dates are not allowed.");
-                valid = false;
-            }
+           
 
             if (!rbPresent.Checked && !rbAbsent.Checked)
             {
@@ -200,7 +200,7 @@ namespace Students_attendance_system
             cmbStudent.SelectedIndex = -1;
 
             dtpDate.Value = DateTime.Today;
-            dtpDate.Checked = false;
+            
 
             rbPresent.Checked = false;
             rbAbsent.Checked = false;
@@ -302,10 +302,11 @@ namespace Students_attendance_system
         {
             RefreshAttendance();
         }
-
         private void dgvAttendance_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
         }
+        //hi
+
     }
 }
