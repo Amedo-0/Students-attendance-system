@@ -2,6 +2,8 @@ using System;
 using System.Data;
 using System.Windows.Forms;
 using MySql.Data.MySqlClient;
+using System.Drawing;
+using System.Drawing.Drawing2D;
 namespace Students_attendance_system
 {
     public partial class Form1 : Form
@@ -9,6 +11,28 @@ namespace Students_attendance_system
         public Form1()
         {
             InitializeComponent();
+
+        }
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            ApplyModernStyle();
+
+            dtpDate.MaxDate = DateTime.Today;
+            dtpDate.Value = DateTime.Today;
+
+            dtpDate.ShowCheckBox = false;
+
+            txtReason.Enabled = false;
+
+            LoadStudentsIntoComboBox();
+
+            LoadAttendanceIntoDataGridView();
+
+            ApplyAttendanceGridColumnStyles();
+
+            UpdateSummaryCards();
+
+            UpdateAttendanceStatusStyle();
         }
 
         private string connString = "Server=localhost;Port=3306;Database=attendance_db;Uid=root;Pwd=;";
@@ -97,17 +121,12 @@ namespace Students_attendance_system
             {
                 MessageBox.Show("Failed to load attendance: " + ex.Message);
             }
+            ApplyAttendanceGridColumnStyles();
+            UpdateSummaryCards();
         }
 
 
-        private void Form1_Load(object sender, EventArgs e)
-        {
-            dtpDate.MaxDate = DateTime.Today;
-            dtpDate.Value = DateTime.Today;
         
-            LoadStudentsIntoComboBox();
-            LoadAttendanceIntoDataGridView();
-        }
 
         private bool ValidateAttendance()
         {
@@ -130,13 +149,13 @@ namespace Students_attendance_system
 
                 valid = false;
             }
-           
+
 
             if (!rbPresent.Checked && !rbAbsent.Checked)
             {
                 errorProvider1.SetError(
-                    grpAttendance,
-                    "Please select Present or Absent."
+                lblAttendanceStatus,
+                "Please select Present or Absent."
                 );
 
                 valid = false;
@@ -200,7 +219,7 @@ namespace Students_attendance_system
             cmbStudent.SelectedIndex = -1;
 
             dtpDate.Value = DateTime.Today;
-            
+
 
             rbPresent.Checked = false;
             rbAbsent.Checked = false;
@@ -209,6 +228,7 @@ namespace Students_attendance_system
             txtReason.Enabled = false;
 
             cmbStudent.Focus();
+            UpdateAttendanceStatusStyle();
         }
 
         private void rbAbsent_CheckedChanged(object sender, EventArgs e)
@@ -220,6 +240,7 @@ namespace Students_attendance_system
                 txtReason.Clear();
                 errorProvider1.SetError(txtReason, "");
             }
+            UpdateAttendanceStatusStyle();
         }
 
         private void btnSaveAttendance_Click(object sender, EventArgs e)
@@ -306,7 +327,25 @@ namespace Students_attendance_system
         {
 
         }
-        
 
+        private void lblDate_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void rbPresent_CheckedChanged(object sender, EventArgs e)
+        {
+            UpdateAttendanceStatusStyle();
+        }
+
+        private void dtpDate_ValueChanged(object sender, EventArgs e)
+        {
+            UpdateSummaryCards();
+        }
+
+        private void dgvAttendance_CellFormatting(object sender, DataGridViewCellParsingEventArgs e)
+        {
+
+        }
     }
 }
