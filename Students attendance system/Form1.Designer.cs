@@ -37,6 +37,10 @@
             lblTotalStudents = new Label();
             lblSubtitle = new Label();
             lblTitle = new Label();
+            pnlRecordsCard = new Panel();
+            lblRecordCount = new Label();
+            lblRecordsTitle = new Label();
+            dgvAttendance = new DataGridView();
             pnlEntryCard = new Panel();
             lblAttendanceStatus = new Label();
             lblReason = new Label();
@@ -50,17 +54,13 @@
             txtReason = new TextBox();
             cmbStudent = new ComboBox();
             dtpDate = new DateTimePicker();
-            pnlRecordsCard = new Panel();
-            lblRecordCount = new Label();
-            lblRecordsTitle = new Label();
-            dgvAttendance = new DataGridView();
             bindingSource1 = new BindingSource(components);
             errorProvider1 = new ErrorProvider(components);
             pnlMain.SuspendLayout();
             pnlHeader.SuspendLayout();
-            pnlEntryCard.SuspendLayout();
             pnlRecordsCard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvAttendance).BeginInit();
+            pnlEntryCard.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)bindingSource1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).BeginInit();
             SuspendLayout();
@@ -70,8 +70,8 @@
             pnlMain.AutoScroll = true;
             pnlMain.BackColor = Color.FromArgb(243, 246, 250);
             pnlMain.Controls.Add(pnlHeader);
-            pnlMain.Controls.Add(pnlEntryCard);
             pnlMain.Controls.Add(pnlRecordsCard);
+            pnlMain.Controls.Add(pnlEntryCard);
             pnlMain.Dock = DockStyle.Fill;
             pnlMain.Location = new Point(0, 0);
             pnlMain.Name = "pnlMain";
@@ -133,6 +133,52 @@
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Student Attendance System";
             // 
+            // pnlRecordsCard
+            // 
+            pnlRecordsCard.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pnlRecordsCard.BackColor = Color.White;
+            pnlRecordsCard.Controls.Add(lblRecordCount);
+            pnlRecordsCard.Controls.Add(lblRecordsTitle);
+            pnlRecordsCard.Controls.Add(dgvAttendance);
+            pnlRecordsCard.Location = new Point(24, 515);
+            pnlRecordsCard.Name = "pnlRecordsCard";
+            pnlRecordsCard.Size = new Size(860, 321);
+            pnlRecordsCard.TabIndex = 13;
+            // 
+            // lblRecordCount
+            // 
+            lblRecordCount.Location = new Point(700, 20);
+            lblRecordCount.Name = "lblRecordCount";
+            lblRecordCount.Size = new Size(157, 24);
+            lblRecordCount.TabIndex = 14;
+            lblRecordCount.Text = "Showing 0 records";
+            // 
+            // lblRecordsTitle
+            // 
+            lblRecordsTitle.Location = new Point(22, 16);
+            lblRecordsTitle.Name = "lblRecordsTitle";
+            lblRecordsTitle.Size = new Size(450, 30);
+            lblRecordsTitle.TabIndex = 13;
+            lblRecordsTitle.Text = "Recent Attendance Records";
+            // 
+            // dgvAttendance
+            // 
+            dgvAttendance.AllowUserToAddRows = false;
+            dgvAttendance.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvAttendance.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvAttendance.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvAttendance.Location = new Point(22, 58);
+            dgvAttendance.MultiSelect = false;
+            dgvAttendance.Name = "dgvAttendance";
+            dgvAttendance.ReadOnly = true;
+            dgvAttendance.RowHeadersWidth = 51;
+            dgvAttendance.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvAttendance.Size = new Size(824, 222);
+            dgvAttendance.TabIndex = 12;
+            dgvAttendance.CellContentClick += dgvAttendance_CellContentClick;
+            dgvAttendance.CellPainting += dgvAttendance_CellPainting;
+            dgvAttendance.CellParsing += dgvAttendance_CellFormatting;
+            // 
             // pnlEntryCard
             // 
             pnlEntryCard.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -153,6 +199,7 @@
             pnlEntryCard.Name = "pnlEntryCard";
             pnlEntryCard.Size = new Size(868, 350);
             pnlEntryCard.TabIndex = 13;
+            pnlEntryCard.Paint += pnlEntryCard_Paint;
             // 
             // lblAttendanceStatus
             // 
@@ -267,7 +314,6 @@
             // cmbStudent
             // 
             cmbStudent.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            cmbStudent.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbStudent.Font = new Font("Book Antiqua", 20.8000011F, FontStyle.Bold);
             cmbStudent.FormattingEnabled = true;
             cmbStudent.IntegralHeight = false;
@@ -293,52 +339,6 @@
             dtpDate.TabIndex = 5;
             dtpDate.ValueChanged += dtpDate_ValueChanged;
             // 
-            // pnlRecordsCard
-            // 
-            pnlRecordsCard.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            pnlRecordsCard.BackColor = Color.White;
-            pnlRecordsCard.Controls.Add(lblRecordCount);
-            pnlRecordsCard.Controls.Add(lblRecordsTitle);
-            pnlRecordsCard.Controls.Add(dgvAttendance);
-            pnlRecordsCard.Location = new Point(24, 515);
-            pnlRecordsCard.Name = "pnlRecordsCard";
-            pnlRecordsCard.Size = new Size(860, 321);
-            pnlRecordsCard.TabIndex = 13;
-            // 
-            // lblRecordCount
-            // 
-            lblRecordCount.Location = new Point(700, 20);
-            lblRecordCount.Name = "lblRecordCount";
-            lblRecordCount.Size = new Size(157, 24);
-            lblRecordCount.TabIndex = 14;
-            lblRecordCount.Text = "Showing 0 records";
-            // 
-            // lblRecordsTitle
-            // 
-            lblRecordsTitle.Location = new Point(22, 16);
-            lblRecordsTitle.Name = "lblRecordsTitle";
-            lblRecordsTitle.Size = new Size(450, 30);
-            lblRecordsTitle.TabIndex = 13;
-            lblRecordsTitle.Text = "Recent Attendance Records";
-            // 
-            // dgvAttendance
-            // 
-            dgvAttendance.AllowUserToAddRows = false;
-            dgvAttendance.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvAttendance.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvAttendance.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvAttendance.Location = new Point(22, 58);
-            dgvAttendance.MultiSelect = false;
-            dgvAttendance.Name = "dgvAttendance";
-            dgvAttendance.ReadOnly = true;
-            dgvAttendance.RowHeadersWidth = 51;
-            dgvAttendance.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvAttendance.Size = new Size(824, 222);
-            dgvAttendance.TabIndex = 12;
-            dgvAttendance.CellContentClick += dgvAttendance_CellContentClick;
-            dgvAttendance.CellPainting += dgvAttendance_CellPainting;
-            dgvAttendance.CellParsing += dgvAttendance_CellFormatting;
-            // 
             // errorProvider1
             // 
             errorProvider1.ContainerControl = this;
@@ -359,10 +359,10 @@
             Load += Form1_Load;
             pnlMain.ResumeLayout(false);
             pnlHeader.ResumeLayout(false);
-            pnlEntryCard.ResumeLayout(false);
-            pnlEntryCard.PerformLayout();
             pnlRecordsCard.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvAttendance).EndInit();
+            pnlEntryCard.ResumeLayout(false);
+            pnlEntryCard.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)bindingSource1).EndInit();
             ((System.ComponentModel.ISupportInitialize)errorProvider1).EndInit();
             ResumeLayout(false);

@@ -20,8 +20,6 @@ namespace Students_attendance_system
             dtpDate.MaxDate = DateTime.Today;
             dtpDate.Value = DateTime.Today;
 
-            dtpDate.ShowCheckBox = false;
-
             txtReason.Enabled = false;
 
             LoadStudentsIntoComboBox();
@@ -126,7 +124,7 @@ namespace Students_attendance_system
         }
 
 
-        
+
 
         private bool ValidateAttendance()
         {
@@ -163,15 +161,6 @@ namespace Students_attendance_system
 
             string reason = txtReason.Text.Trim();
 
-            if (rbAbsent.Checked && string.IsNullOrWhiteSpace(reason))
-            {
-                errorProvider1.SetError(
-                    txtReason,
-                    "Reason is required when the student is absent."
-                );
-
-                valid = false;
-            }
 
             if (reason.Length > 255)
             {
@@ -235,11 +224,6 @@ namespace Students_attendance_system
         {
             txtReason.Enabled = rbAbsent.Checked;
 
-            if (!rbAbsent.Checked)
-            {
-                txtReason.Clear();
-                errorProvider1.SetError(txtReason, "");
-            }
             UpdateAttendanceStatusStyle();
         }
 
@@ -252,7 +236,12 @@ namespace Students_attendance_system
 
             int studentId = Convert.ToInt32(cmbStudent.SelectedValue);
 
-            string status = rbPresent.Checked ? "Present" : "Absent";
+            string status = "";
+
+            if (rbPresent.Checked)
+                status = "Present";
+            else
+                status = "Absent";
 
             object reason = DBNull.Value;
 
@@ -344,6 +333,11 @@ namespace Students_attendance_system
         }
 
         private void dgvAttendance_CellFormatting(object sender, DataGridViewCellParsingEventArgs e)
+        {
+
+        }
+
+        private void pnlEntryCard_Paint(object sender, PaintEventArgs e)
         {
 
         }
